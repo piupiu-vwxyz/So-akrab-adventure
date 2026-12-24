@@ -41,27 +41,29 @@ body {
 /* CLOUDS */
 .clouds {
   position: absolute;
-  width: 65%;
-  height: 23%;
-  left: 17.5%;
-  top: 4%;
+  width: 100%;
+  height: 38%;
+  left: 0;
+  top: 0;
 
   object-fit: contain;
-  object-position: center;
-  z-index: 2;
+  object-position: center top;
 
+  z-index: 2;
   pointer-events: none;
-  animation: cloudMove 10s ease-in-out infinite alternate;
+
+  animation: cloudMove 14s ease-in-out infinite alternate;
 }
 
 @keyframes cloudMove {
   from {
-    transform: translateX(-5%);
+    transform: translateX(-2%);
   }
 
   to {
-    transform: translateX(5%);
+    transform: translateX(2%);
   }
+}
 }
 
 /* CITY AND ROAD */
