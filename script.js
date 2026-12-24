@@ -1,4 +1,4 @@
-// Enam gambar animasi karakter
+// CHARACTER FRAMES
 const frames = [
   "characters 1.png",
   "characters 2.png",
@@ -8,36 +8,33 @@ const frames = [
   "characters 6.png"
 ];
 
-// Mengambil elemen dari HTML
 const character = document.getElementById("character");
 const characterStage = document.getElementById("characterStage");
 const startButton = document.getElementById("startButton");
 const game = document.getElementById("game");
 
-// Pengaturan animasi
 let currentFrame = 0;
 let started = false;
 
-// Memuat gambar lebih awal supaya pergantian frame lancar
+// PRELOAD CHARACTER IMAGES
 frames.forEach((src) => {
   const image = new Image();
   image.src = src;
 });
 
-// Animasi karakter berjalan di tempat, 8 FPS
-const characterAnimation = setInterval(() => {
+// CHARACTER IDLE ANIMATION: 8 FPS
+setInterval(() => {
   currentFrame = (currentFrame + 1) % frames.length;
   character.src = frames[currentFrame];
 }, 125);
 
-// Membuat transisi pixel hitam
+// PIXEL TRANSITION
 function createPixelTransition() {
   const transition = document.createElement("div");
   transition.className = "pixel-transition";
 
   game.appendChild(transition);
 
-  // Membuat 144 kotak pixel
   const pixels = [];
 
   for (let i = 0; i < 144; i++) {
@@ -48,14 +45,14 @@ function createPixelTransition() {
     pixels.push(pixel);
   }
 
-  // Mengacak urutan munculnya pixel
+  // RANDOM PIXEL ORDER
   for (let i = pixels.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
 
     [pixels[i], pixels[j]] = [pixels[j], pixels[i]];
   }
 
-  // Menampilkan pixel secara bertahap
+  // PIXELS APPEAR
   pixels.forEach((pixel, index) => {
     setTimeout(() => {
       pixel.classList.add("show");
@@ -63,34 +60,29 @@ function createPixelTransition() {
   });
 }
 
-// Fungsi mulai permainan
+// START BUTTON
 function startGame() {
   if (started) return;
 
   started = true;
 
-  // Menghilangkan tombol
   startButton.style.display = "none";
 
-  // Membuat karakter berlari keluar layar
+  // CHARACTER RUNS TO THE RIGHT
   characterStage.classList.add("run-away");
 
-  // Menunggu karakter selesai bergerak
-  characterStage.addEventListener(
-    "transitionend",
-    (event) => {
-      if (event.propertyName === "transform") {
-        createPixelTransition();
-      }
-    },
-    { once: true }
-  );
+  // WAIT UNTIL CHARACTER LEAVES THE SCREEN
+  characterStage.addEventListener("transitionend", (event) => {
+    if (event.propertyName === "transform") {
+      createPixelTransition();
+    }
+  }, { once: true });
 }
 
-// Klik tombol untuk memulai
+// CLICK INTERACTION
 startButton.addEventListener("click", startGame);
 
-// Bisa juga dimulai dengan tombol Enter atau Space
+// KEYBOARD INTERACTION
 startButton.addEventListener("keydown", (event) => {
   if (event.key === "Enter" || event.key === " ") {
     event.preventDefault();
