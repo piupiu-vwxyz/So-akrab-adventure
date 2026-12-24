@@ -43,33 +43,33 @@ body {
   z-index: 1;
 }
 
-.city {
-  z-index: 2;
-}
-
-/* Awan bergerak perlahan */
 .clouds {
   position: absolute;
-  width: 180%;
-  height: auto;
-  max-width: none;
-  left: -40%;
-  top: -5%;
-  z-index: 3;
+  width: 115%;
+  height: 45%;
+  left: -7.5%;
+  top: 0;
+  object-fit: contain;
+  object-position: center top;
+  z-index: 2;
   pointer-events: none;
-  animation: cloudMove 40s ease-in-out infinite alternate;
+
+  animation: cloudMove 18s ease-in-out infinite alternate;
+}
+
+.city {
+  z-index: 3;
 }
 
 @keyframes cloudMove {
   from {
-    transform: translateX(-1.5%);
+    transform: translateX(-4%);
   }
 
   to {
-    transform: translateX(1.5%);
+    transform: translateX(4%);
   }
 }
-
 /* Judul permainan */
 .title {
   position: absolute;
