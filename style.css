@@ -27,7 +27,7 @@ body {
   image-rendering: pixelated;
 }
 
-/* 1. SKY */
+/* SKY */
 .sky {
   position: absolute;
   inset: 0;
@@ -38,32 +38,33 @@ body {
   pointer-events: none;
 }
 
-/* 2. CLOUDS */
+/* CLOUDS */
 .clouds {
   position: absolute;
-  width: 115%;
-  height: 45%;
-  left: -7.5%;
-  top: 0;
-  object-fit: contain;
-  object-position: center top;
-  z-index: 2;
-  pointer-events: none;
+  width: 65%;
+  height: 23%;
+  left: 17.5%;
+  top: 4%;
 
-  animation: cloudMove 18s ease-in-out infinite alternate;
+  object-fit: contain;
+  object-position: center;
+  z-index: 2;
+
+  pointer-events: none;
+  animation: cloudMove 10s ease-in-out infinite alternate;
 }
 
 @keyframes cloudMove {
   from {
-    transform: translateX(-4%);
+    transform: translateX(-5%);
   }
 
   to {
-    transform: translateX(4%);
+    transform: translateX(5%);
   }
 }
 
-/* 3. CITY AND ROAD */
+/* CITY AND ROAD */
 .city {
   position: absolute;
   inset: 0;
@@ -73,7 +74,6 @@ body {
   z-index: 3;
   pointer-events: none;
 }
-
 /* 4. MAIN TITLE */
 .title {
   position: absolute;
