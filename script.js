@@ -1,4 +1,3 @@
-// CHARACTER FRAMES
 const frames = [
   "character 1.png",
   "character 2.png",
@@ -16,13 +15,13 @@ const game = document.getElementById("game");
 let currentFrame = 0;
 let started = false;
 
-// PRELOAD CHARACTER IMAGES
+// PRELOAD
 frames.forEach((src) => {
   const image = new Image();
   image.src = src;
 });
 
-// CHARACTER IDLE ANIMATION: 8 FPS
+// CHARACTER ANIMATION
 setInterval(() => {
   currentFrame = (currentFrame + 1) % frames.length;
   character.src = frames[currentFrame];
@@ -32,7 +31,6 @@ setInterval(() => {
 function createPixelTransition() {
   const transition = document.createElement("div");
   transition.className = "pixel-transition";
-
   game.appendChild(transition);
 
   const pixels = [];
@@ -40,19 +38,15 @@ function createPixelTransition() {
   for (let i = 0; i < 144; i++) {
     const pixel = document.createElement("div");
     pixel.className = "pixel";
-
     transition.appendChild(pixel);
     pixels.push(pixel);
   }
 
-  // RANDOM PIXEL ORDER
   for (let i = pixels.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
-
     [pixels[i], pixels[j]] = [pixels[j], pixels[i]];
   }
 
-  // PIXELS APPEAR
   pixels.forEach((pixel, index) => {
     setTimeout(() => {
       pixel.classList.add("show");
@@ -60,18 +54,15 @@ function createPixelTransition() {
   });
 }
 
-// START BUTTON
+// START GAME
 function startGame() {
   if (started) return;
 
   started = true;
-
   startButton.style.display = "none";
 
-  // CHARACTER RUNS TO THE RIGHT
   characterStage.classList.add("run-away");
 
-  // WAIT UNTIL CHARACTER LEAVES THE SCREEN
   characterStage.addEventListener("transitionend", (event) => {
     if (event.propertyName === "transform") {
       createPixelTransition();
@@ -79,10 +70,8 @@ function startGame() {
   }, { once: true });
 }
 
-// CLICK INTERACTION
 startButton.addEventListener("click", startGame);
 
-// KEYBOARD INTERACTION
 startButton.addEventListener("keydown", (event) => {
   if (event.key === "Enter" || event.key === " ") {
     event.preventDefault();
