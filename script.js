@@ -4,11 +4,7 @@ const frames = [
   "character 3.png",
   "character 4.png",
   "character 5.png",
-  "character 6.png",
-  "character 5.png",
-  "character 4.png",
-  "character 3.png",
-  "character 2.png"
+  "character 6.png"
 ];
 
 const character = document.getElementById("character");
@@ -19,19 +15,19 @@ const game = document.getElementById("game");
 let currentFrame = 0;
 let started = false;
 
-// Memuat gambar sebelum animasi dimulai
+// Preload semua gambar
 frames.forEach(src => {
   const img = new Image();
   img.src = src;
 });
 
-// Animasi karakter di tempat
-setInterval(() => {
+// Animasi berjalan di tempat
+const animation = setInterval(() => {
   currentFrame = (currentFrame + 1) % frames.length;
   character.src = frames[currentFrame];
 }, 125);
 
-// Transisi pixel hitam
+// Transisi pixel
 function createPixelTransition() {
   const transition = document.createElement("div");
   transition.className = "pixel-transition";
@@ -52,13 +48,11 @@ function createPixelTransition() {
   }
 
   pixels.forEach((pixel, index) => {
-    setTimeout(() => {
-      pixel.classList.add("show");
-    }, index * 18);
+    setTimeout(() => pixel.classList.add("show"), index * 18);
   });
 }
 
-// Tombol mulai
+// Mulai permainan
 function startGame() {
   if (started) return;
 
