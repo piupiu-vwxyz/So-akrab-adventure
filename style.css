@@ -66,12 +66,24 @@ body {
   z-index: 3;
 }
 
-/* CHARACTERS */
+/* TITLE UTAMA */
+.title {
+  position: absolute;
+  width: 95%;
+  height: 55%;
+  left: 2.5%;
+  top: 8%;
+  object-fit: contain;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* KARAKTER */
 .character-stage {
   position: absolute;
-  width: 115%;
-  height: 119%;
-  left: 12.5%;
+  width: 100%;
+  height: 95%;
+  left: 0;
   bottom: 0;
   z-index: 6;
   transition: transform 4s linear;
@@ -86,28 +98,12 @@ body {
   image-rendering: pixelated;
 }
 
-.character-stage.run-away {
-  transform: translateX(180%);
-}
-
-/* MAIN TITLE */
-.title {
-  position: absolute;
-  width: 85%;
-  height: 48%;
-  left: 7.5%;
-  top: 12%;
-  object-fit: contain;
-  z-index: 10;
-  pointer-events: none;
-}
-
 /* INTERACTIVE TITLE */
 .interaktif-title {
   position: absolute;
-  width: 100%;
-  height: 70%;
-  left: 27.5%;
+  width: 55%;
+  height: 20%;
+  left: 22.5%;
   top: 62%;
   object-fit: contain;
   z-index: 15;
