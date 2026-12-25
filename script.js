@@ -10,7 +10,6 @@ const frames = [
 const character = document.getElementById("character");
 const characterStage = document.getElementById("characterStage");
 const startButton = document.getElementById("startButton");
-      startButton.addEventListener("click", startGame);
 const game = document.getElementById("game");
 
 let currentFrame = 0;
