@@ -1,11 +1,11 @@
 // CHARACTER FRAMES
 const frames = [
-  "characters 1.png",
-  "characters 2.png",
-  "characters 3.png",
-  "characters 4.png",
-  "characters 5.png",
-  "characters 6.png"
+  "character 1.png",
+  "character 2.png",
+  "character 3.png",
+  "character4.png",
+  "character 5.png",
+  "character 6.png"
 ];
 
 const character = document.getElementById("character");
