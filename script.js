@@ -3,7 +3,7 @@ const frames = [
   "character 1.png",
   "character 2.png",
   "character 3.png",
-  "character4.png",
+  "character 4.png",
   "character 5.png",
   "character 6.png"
 ];
