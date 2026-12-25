@@ -4,7 +4,11 @@ const frames = [
   "character 3.png",
   "character 4.png",
   "character 5.png",
-  "character 6.png"
+  "character 6.png",
+  "character 5.png",
+  "character 4.png",
+  "character 3.png",
+  "character 2.png"
 ];
 
 const character = document.getElementById("character");
@@ -15,19 +19,19 @@ const game = document.getElementById("game");
 let currentFrame = 0;
 let started = false;
 
-// PRELOAD
-frames.forEach((src) => {
-  const image = new Image();
-  image.src = src;
+// Memuat gambar sebelum animasi dimulai
+frames.forEach(src => {
+  const img = new Image();
+  img.src = src;
 });
 
-// CHARACTER ANIMATION
+// Animasi karakter di tempat
 setInterval(() => {
   currentFrame = (currentFrame + 1) % frames.length;
   character.src = frames[currentFrame];
 }, 125);
 
-// PIXEL TRANSITION
+// Transisi pixel hitam
 function createPixelTransition() {
   const transition = document.createElement("div");
   transition.className = "pixel-transition";
@@ -54,7 +58,7 @@ function createPixelTransition() {
   });
 }
 
-// START GAME
+// Tombol mulai
 function startGame() {
   if (started) return;
 
@@ -63,7 +67,7 @@ function startGame() {
 
   characterStage.classList.add("run-away");
 
-  characterStage.addEventListener("transitionend", (event) => {
+  characterStage.addEventListener("transitionend", event => {
     if (event.propertyName === "transform") {
       createPixelTransition();
     }
@@ -72,7 +76,7 @@ function startGame() {
 
 startButton.addEventListener("click", startGame);
 
-startButton.addEventListener("keydown", (event) => {
+startButton.addEventListener("keydown", event => {
   if (event.key === "Enter" || event.key === " ") {
     event.preventDefault();
     startGame();
