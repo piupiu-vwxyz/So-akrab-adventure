@@ -56,7 +56,6 @@ body {
     transform: translateX(4%);
   }
 }
-
 /* CITY */
 .city {
   position: absolute;
@@ -93,17 +92,28 @@ body {
 }
 
 /* MAIN TITLE */
-.title {
+..title {
   position: absolute;
-  width: 65%;
-  height: 35%;
-  left: 17.5%;
-  top: 25%;
+  width: 78%;
+  height: 45%;
+  left: 11%;
+  top: 16%;
   object-fit: contain;
   z-index: 10;
   pointer-events: none;
 }
 
+.interaktif-title {
+  position: absolute;
+  width: 42%;
+  height: 15%;
+  left: 29%;
+  top: 62%;
+  object-fit: contain;
+  z-index: 15;
+  cursor: pointer;
+  animation: blink 1s steps(2, start) infinite;
+}
 /* INTERACTIVE TITLE */
 .interaktif-title {
   position: absolute;
