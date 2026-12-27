@@ -83,7 +83,7 @@ body {
   height: 85%;
   display: block;
   object-fit: contain;
-  object-position: left bottom;
+  object-position: left center bottom;
   image-rendering: pixelated;
 }
 
@@ -93,8 +93,8 @@ body {
 /* MAIN TITLE */
 .title {
   position: absolute;
-  width: 75%;
-  height: 25%;
+  width: 80%;
+  height: 30%;
   left: 10%;
   top: 8%;
   object-fit: contain;
@@ -105,8 +105,8 @@ body {
 /* PRESS TO START */
 .interaktif-title {
   position: absolute;
-  width: 80%;
-  height: 24%;
+  width: 75%;
+  height: 14%;
   left: 15%;
   top: 40%;
   object-fit: cover;
