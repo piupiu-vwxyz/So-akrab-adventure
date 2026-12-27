@@ -107,10 +107,10 @@ body {
 /* INTERACTIVE TITLE */
 .interaktif-title {
   position: absolute;
-  width: 100%;
-  height: 70%;
+  width: 90%;
+  height: 68%;
   left: 7.5%;
-  top: 50%;
+  top: 48%;
   object-fit: contain;
   transform: scale(1.5);
   transform-origin: center center;
