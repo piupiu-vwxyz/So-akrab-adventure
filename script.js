@@ -15,13 +15,14 @@ const game = document.getElementById("game");
 let currentFrame = 0;
 let started = false;
 
-// PRELOAD CHARACTER FRAMES
-frames.forEach(src => {
+// PRELOAD IMAGES
+const loadedFrames = frames.map(src => {
   const image = new Image();
   image.src = src;
+  return image;
 });
 
-// WALKING ANIMATION
+// CHARACTER WALKING ANIMATION
 setInterval(() => {
   currentFrame = (currentFrame + 1) % frames.length;
   character.src = frames[currentFrame];
@@ -42,8 +43,10 @@ function createPixelTransition() {
     pixels.push(pixel);
   }
 
+  // Random pixel order
   for (let i = pixels.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
+
     [pixels[i], pixels[j]] = [pixels[j], pixels[i]];
   }
 
@@ -54,7 +57,7 @@ function createPixelTransition() {
   });
 }
 
-// START GAME
+// START
 function startGame() {
   if (started) return;
 
