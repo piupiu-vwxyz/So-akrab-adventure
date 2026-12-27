@@ -92,38 +92,44 @@ body {
   transform: translateX(250%);
 }
 
-/* TITLE UTAMA */
+//* MAIN TITLE */
 .title {
   position: absolute;
-  width: 120%;
-  height: 75%;
-  left: -5%;
-  top: 15%;
+  width: 110%;
+  height: 58%;
+  left: 50%;
+  top: 2%;
   object-fit: contain;
+  transform: translateX(-50%) scale(1.12);
+  transform-origin: center top;
   z-index: 10;
   pointer-events: none;
 }
 
-/* INTERACTIVE TITLE */
-.interaktif-title {
+/* PRESS TO START */
+.interaktif title {
   position: absolute;
-  width: 90%;
-  height: 68%;
+  width: 85%;
+  height: 27%;
   left: 7.5%;
-  top: 48%;
-  object-fit: contain;
-  transform: scale(1.5);
-  transform-origin: center center;
+  top: 45%;
   z-index: 15;
+
+  border: none;
+  padding: 0;
+  background: transparent;
+  background-image: none;
+
   cursor: pointer;
   animation: blink 1s steps(2, start) infinite;
 }
+
 .interaktif title img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: contain;
-  transform: scale(2.5);
+  transform: scale(2.8);
   pointer-events: none;
 }
 @keyframes blink {
