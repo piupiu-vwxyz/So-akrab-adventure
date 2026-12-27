@@ -92,29 +92,27 @@ body {
   transform: translateX(250%);
 }
 
-/* MAIN TITLE */
+/* TITLE UTAMA */
 .title {
   position: absolute;
-  width: 95%;
-  height: 55%;
-  left: 2.5%;
-  top: 8%;
+  width: 110%;
+  height: 65%;
+  left: -5%;
+  top: 2%;
   object-fit: contain;
-  transform: scale(1.35);
-  transform-origin: center center;
   z-index: 10;
   pointer-events: none;
 }
 
-/* PRESS TO START */
+/* INTERACTIVE TITLE */
 .interaktif-title {
   position: absolute;
-  width: 55%;
-  height: 20%;
-  left: 22.5%;
-  top: 38%;
+  width: 85%;
+  height: 30%;
+  left: 7.5%;
+  top: 48%;
   object-fit: contain;
-  transform: scale(3.2);
+  transform: scale(1.5);
   transform-origin: center center;
   z-index: 15;
   cursor: pointer;
