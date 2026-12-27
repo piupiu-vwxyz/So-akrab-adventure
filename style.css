@@ -95,8 +95,8 @@ body {
 /* TITLE UTAMA */
 .title {
   position: absolute;
-  width: 110%;
-  height: 65%;
+  width: 120%;
+  height: 75%;
   left: -5%;
   top: 15%;
   object-fit: contain;
